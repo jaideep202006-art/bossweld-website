@@ -102,13 +102,13 @@ export function GalleryClient({ items }: GalleryClientProps) {
             onClick={() => setLightboxIndex(idx)}
             className="group relative flex flex-col overflow-hidden border border-neutral-200 bg-white text-left transition-all hover:border-[#f26522] hover:shadow-lg cursor-pointer"
           >
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#f3f4f6]">
+            <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#f8f9fa]">
               <Image
                 src={item.src}
                 alt={item.alt}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                className="object-contain p-1.5 transition-transform duration-500 group-hover:scale-[1.03]"
               />
               <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/35">
                 <span className="inline-flex items-center gap-1.5 bg-[#0b0c0e]/90 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-white opacity-0 transition-opacity group-hover:opacity-100">

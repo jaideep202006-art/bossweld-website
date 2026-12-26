@@ -11,15 +11,26 @@ export const metadata = buildPageMetadata({
 });
 
 export default function GalleryPage() {
-  const productGalleryItems: GalleryItem[] = PRODUCTS.map((product) => ({
-    id: product.slug,
-    title: product.name,
-    category: product.category,
-    src: getProductImageSrc(product.imageFilename),
-    alt: product.imageAlt,
-    caption: `Model: ${product.model} — mapped to public/products/${product.imageFilename}`,
-    href: `/products/${product.slug}`,
-  }));
+  const productGalleryItems: GalleryItem[] = [
+    ...PRODUCTS.map((product) => ({
+      id: product.slug,
+      title: product.name,
+      category: product.category,
+      src: getProductImageSrc(product.imageFilename),
+      alt: product.imageAlt,
+      caption: product.shortDescription,
+      href: `/products/${product.slug}`,
+    })),
+    {
+      id: "bw-801-banner",
+      title: "BW-801 Angle Grinder — Action Banner",
+      category: "Angle Grinders",
+      src: "/images/bw-801-poster.jpg",
+      alt: "BOSSWELD BW-801 850W angle grinder action banner poster",
+      caption: "850W • 11000 RPM • 220V~ • 100mm — Cutting, Grinding, Polishing",
+      href: "/products/bw-801",
+    },
+  ];
 
   const workshopGalleryItems: GalleryItem[] = [
     {
@@ -61,12 +72,12 @@ export default function GalleryPage() {
 
       <section className="bg-white py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="mb-8 border-l-4 border-amber-500 bg-amber-50 p-4 text-xs text-amber-950 sm:text-sm">
-            <strong>Image Note:</strong> Product cards load from your exact{" "}
-            <code className="font-semibold">public/products/</code> filenames.
-            Replace the preview files with your original photographs anytime
-            without changing code. Manufacturing photos can be added once
-            supplied.
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-l-4 border-[#f26522] bg-[#f9fafb] p-4 text-xs text-neutral-700 sm:text-sm">
+            <span>
+              Official <strong>BOSSWELD</strong> product photography and
+              specification sheets across welding machines, angle grinders, and
+              air compressors. Click any image to view full size.
+            </span>
           </div>
 
           <GalleryClient items={items} />

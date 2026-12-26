@@ -165,26 +165,19 @@ export default async function ProductDetailPage({ params }: PageProps) {
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14">
           {/* Image Panel */}
           <div className="lg:col-span-6">
-            <div className="relative aspect-square w-full overflow-hidden border border-neutral-200 bg-[#f3f4f6]">
+            <div className="relative aspect-[4/5] w-full overflow-hidden border border-neutral-200 bg-[#f8f9fa]">
               <Image
                 src={imageSrc}
                 alt={product.imageAlt}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
+                className="object-contain p-2"
               />
               <span className="absolute left-4 top-4 bg-[#0b0c0e] px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-white">
                 {product.model}
               </span>
             </div>
-            <p className="mt-2.5 text-xs text-neutral-500">
-              Preview image mapped to{" "}
-              <code className="text-neutral-700">
-                public/products/{product.imageFilename}
-              </code>
-              .
-            </p>
           </div>
 
           {/* Info Panel */}
@@ -274,8 +267,8 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 <h2 className="font-display text-2xl font-bold uppercase tracking-wide">
                   Technical Specifications
                 </h2>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-amber-300">
-                  Editable Placeholders
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#f26522]">
+                  {product.model}
                 </span>
               </div>
               <div className="overflow-x-auto">
@@ -303,10 +296,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
                   </tbody>
                 </table>
               </div>
-              <div className="border-t border-neutral-200 bg-amber-50 px-6 py-3 text-xs text-amber-950">
-                No technical figures are invented. Update{" "}
-                <code className="font-semibold">src/lib/products.ts</code> with
-                verified manufacturer datasheet values.
+              <div className="border-t border-neutral-200 bg-[#f9fafb] px-6 py-3 text-xs text-neutral-600">
+                Contact our sales desk for complete datasheet confirmation,
+                accessories, and current trade pricing.
               </div>
             </div>
           </div>

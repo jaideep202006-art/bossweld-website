@@ -280,13 +280,13 @@ export default function HomePage() {
                 href={`/products?category=${encodeURIComponent(category.name)}`}
                 className="group flex flex-col overflow-hidden border border-neutral-200 bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#f26522] hover:shadow-lg"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#f3f4f6]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#f8f9fa]">
                   <Image
                     src={getProductImageSrc(category.imageFilename)}
                     alt={category.imageAlt}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-contain p-2 transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                   <div
                     aria-hidden="true"

@@ -13,7 +13,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
     <article className="group flex h-full flex-col border border-neutral-200 bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#f26522]/70 hover:shadow-lg">
       <Link
         href={`/products/${product.slug}`}
-        className="relative block aspect-square w-full overflow-hidden bg-[#f3f4f6]"
+        className="relative block aspect-[4/5] w-full overflow-hidden bg-[#f8f9fa]"
         aria-label={`View ${product.name}`}
       >
         <Image
@@ -22,7 +22,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
           fill
           priority={priority}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className="object-contain p-1.5 transition-transform duration-500 group-hover:scale-[1.03]"
         />
         <span className="absolute left-3 top-3 bg-[#0b0c0e]/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">
           {product.model}
